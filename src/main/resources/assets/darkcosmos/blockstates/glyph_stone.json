@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "worn=false": {
+      "model": "darkcosmos:block/glyph_stone"
+    },
+    "worn=true": {
+      "model": "darkcosmos:block/glyph_stone_worn"
+    }
+  }
+}

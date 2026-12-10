@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "darkcosmos:glyph_stone",
+    "darkcosmos:drowned_bricks",
+    "darkcosmos:bruised_stone",
+    "darkcosmos:bone_plaster"
+  ]
+}

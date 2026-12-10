@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:honey_bottle",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:pumpkin_pie",
+    "minecraft:cookie",
+    "minecraft:mushroom_stew",
+    "minecraft:suspicious_stew",
+    "minecraft:milk_bucket"
+  ]
+}

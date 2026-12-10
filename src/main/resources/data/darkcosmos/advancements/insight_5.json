@@ -1,0 +1,23 @@
+{
+  "parent": "darkcosmos:insight_4",
+  "display": {
+    "icon": {
+      "item": "darkcosmos:draught_of_forgetting"
+    },
+    "title": {
+      "translate": "advancement.darkcosmos.insight_5.title"
+    },
+    "description": {
+      "translate": "advancement.darkcosmos.insight_5.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

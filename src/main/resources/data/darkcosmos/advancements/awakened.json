@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "item": "darkcosmos:weathered_codex"
+    },
+    "title": {
+      "translate": "advancement.darkcosmos.awakened.title"
+    },
+    "description": {
+      "translate": "advancement.darkcosmos.awakened.desc"
+    },
+    "background": "minecraft:textures/block/deepslate_tiles.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

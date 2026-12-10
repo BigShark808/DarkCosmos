@@ -1,0 +1,23 @@
+{
+  "parent": "darkcosmos:insight_2",
+  "display": {
+    "icon": {
+      "item": "darkcosmos:glyph_stone"
+    },
+    "title": {
+      "translate": "advancement.darkcosmos.insight_3.title"
+    },
+    "description": {
+      "translate": "advancement.darkcosmos.insight_3.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
