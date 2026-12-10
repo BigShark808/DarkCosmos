@@ -96,8 +96,8 @@ public final class PvpGuard {
     public static void onImpact(ProjectileImpactEvent event) {
         if (!(event.getRayTraceResult() instanceof EntityHitResult hit)) return;
         Projectile projectile = event.getProjectile();
-        if (isOtherPlayer(hit.getEntity(), projectile) && event.isCancelable()) {
-            event.setCanceled(true);
+        if (isOtherPlayer(hit.getEntity(), projectile)) {
+            event.setImpactResult(ProjectileImpactEvent.ImpactResult.SKIP_ENTITY);
         }
     }
 

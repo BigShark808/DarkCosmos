@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -21,3 +21,13 @@ jobs:
         with:
           name: darkcosmos-jar
           path: build/libs/*.jar
+      - name: GameTests (PvP guard, Sanity)
+        run: ./gradlew runGameTestServer --stacktrace 2>&1 | tee gametest.log
+        shell: bash
+      - name: Check for Dark Cosmos load errors
+        shell: bash
+        run: |
+          if grep -E "ERROR|Exception" gametest.log | grep -i darkcosmos; then
+            echo "::error::Dark Cosmos errors in the server log"; exit 1
+          fi
+          grep -q "required tests passed" gametest.log || { echo "::error::GameTests did not pass"; exit 1; }
