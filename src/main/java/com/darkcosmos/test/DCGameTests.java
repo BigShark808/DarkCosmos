@@ -65,6 +65,7 @@ public final class DCGameTests {
         a.hurt(h.getLevel().damageSources().mobAttack(zombie), 3f);
         check(h, a.getHealth() < before, "Mob damage to a player was wrongly blocked");
         float mid = a.getHealth();
+        a.invulnerableTime = 0;
         Arrow own = new Arrow(h.getLevel(), a);
         a.hurt(h.getLevel().damageSources().arrow(own, a), 3f);
         check(h, a.getHealth() < mid, "A player's own arrow should still hurt them");
