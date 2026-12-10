@@ -36,7 +36,7 @@ public final class MindEvents {
     public static final TagKey<Item> CALMING_FOODS = TagKey.create(Registries.ITEM, DarkCosmos.id("calming_foods"));
 
     @Mod.EventBusSubscriber(modid = DarkCosmos.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class ModBus {
+    public static final class MindModBus {
         @SubscribeEvent
         public static void registerCaps(RegisterCapabilitiesEvent event) {
             event.register(PlayerMind.class);
@@ -44,7 +44,7 @@ public final class MindEvents {
     }
 
     @Mod.EventBusSubscriber(modid = DarkCosmos.MOD_ID)
-    public static final class ForgeBus {
+    public static final class MindForgeBus {
         @SubscribeEvent
         public static void attach(AttachCapabilitiesEvent<Entity> event) {
             if (event.getObject() instanceof Player) {

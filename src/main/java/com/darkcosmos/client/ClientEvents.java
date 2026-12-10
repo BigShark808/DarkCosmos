@@ -30,7 +30,7 @@ import java.util.Deque;
 public final class ClientEvents {
 
     @Mod.EventBusSubscriber(modid = DarkCosmos.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class ModBus {
+    public static final class ClientModBus {
         @SubscribeEvent
         public static void overlays(RegisterGuiOverlaysEvent event) {
             event.registerAbove(VanillaGuiOverlay.HOTBAR.id(), "sanity", (gui, g, partialTick, w, h) -> {
@@ -52,7 +52,7 @@ public final class ClientEvents {
     }
 
     @Mod.EventBusSubscriber(modid = DarkCosmos.MOD_ID, value = Dist.CLIENT)
-    public static final class ForgeBus {
+    public static final class ClientForgeBus {
         private static final Deque<long[]> FOOTSTEPS = new ArrayDeque<>();
 
         @SubscribeEvent

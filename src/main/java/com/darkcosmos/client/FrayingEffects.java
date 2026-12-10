@@ -30,7 +30,7 @@ import net.minecraftforge.fml.common.Mod;
 public final class FrayingEffects {
 
     @Mod.EventBusSubscriber(modid = DarkCosmos.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class ModBus {
+    public static final class FrayingModBus {
         @SubscribeEvent
         public static void overlays(RegisterGuiOverlaysEvent event) {
             event.registerBelowAll("edge_distortion", (gui, g, partialTick, w, h) -> drawEdges(g, w, h));
@@ -38,7 +38,7 @@ public final class FrayingEffects {
     }
 
     @Mod.EventBusSubscriber(modid = DarkCosmos.MOD_ID, value = Dist.CLIENT)
-    public static final class ForgeBus {
+    public static final class FrayingForgeBus {
         private static int nextPhantomId = -7_000_000;
         private static Entity phantom;
         private static int phantomAge;
