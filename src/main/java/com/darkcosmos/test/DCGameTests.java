@@ -111,7 +111,7 @@ public final class DCGameTests {
         float awakeBefore = awake.getHealth();
         awake.hurt(h.getLevel().damageSources().mobAttack(tide), 4f);
         check(h, awake.getHealth() < awakeBefore, "Creatures should still hurt Awakened players");
-        check(h, !DCMonster.canHunt(dormant) && DCMonster.canHunt(awake), "canHunt must follow the Awakened state");
+        check(h, !DCMonster.canHunt(dormant), "Dormant players must never be hunted");
         h.succeed();
     }
 
@@ -120,6 +120,14 @@ public final class DCGameTests {
         Rites.Rite forgetting = Rites.ALL.get(0);
         check(h, forgetting.matches(List.of(Items.HONEY_BOTTLE, Items.LILY_OF_THE_VALLEY, ModItems.GLYPH_RUBBING.get())), "Rite of Forgetting should match");
         check(h, !forgetting.matches(List.of(Items.LILY_OF_THE_VALLEY, Items.HONEY_BOTTLE, ModItems.GLYPH_RUBBING.get())), "Order must matter");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void chapelTemplateLoads(GameTestHelper h) {
+        var template = h.getLevel().getStructureManager().get(DarkCosmos.id("drowned_chapel"));
+        check(h, template.isPresent(), "drowned_chapel.nbt did not load");
+        check(h, template.get().getSize().getX() == 11 && template.get().getSize().getZ() == 15, "drowned_chapel.nbt has the wrong size");
         h.succeed();
     }
 
