@@ -32,6 +32,14 @@ public final class DCConfig {
         public final ForgeConfigSpec.BooleanValue milestoneGates;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> milestoneAdvancements;
         public final ForgeConfigSpec.IntValue maxInsightFromRubbings;
+        public final ForgeConfigSpec.DoubleValue watcherSightDrain;
+        public final ForgeConfigSpec.DoubleValue watcherTouchCost;
+        public final ForgeConfigSpec.BooleanValue spawnWatchers;
+        public final ForgeConfigSpec.BooleanValue spawnTidebound;
+        public final ForgeConfigSpec.BooleanValue spawnGlyphmites;
+        public final ForgeConfigSpec.DoubleValue spawnRateMultiplier;
+        public final ForgeConfigSpec.BooleanValue unmooredEffects;
+        public final ForgeConfigSpec.DoubleValue ritualFailureCost;
 
         Server(ForgeConfigSpec.Builder b) {
             b.comment("Sanity drain, all values are points per second (Sanity runs 0 to 100).").push("drain");
@@ -70,6 +78,25 @@ public final class DCConfig {
                             "minecraft:end/kill_dragon"), o -> o instanceof String);
             maxInsightFromRubbings = b.comment("Highest Insight step glyph rubbings alone can grant. Later steps come from later content.")
                     .defineInRange("maxInsightFromRubbings", 1, 0, 5);
+            ritualFailureCost = b.comment("Sanity lost when a rite fails.")
+                    .defineInRange("ritualFailureCost", 10.0, 0.0, 100.0);
+            b.pop();
+
+            b.comment("Creatures. They only ever spawn near, target or show themselves to Awakened players.").push("creatures");
+            spawnWatchers = b.define("spawnHollowWatchers", true);
+            spawnTidebound = b.define("spawnTidebound", true);
+            spawnGlyphmites = b.define("spawnGlyphmites", true);
+            spawnRateMultiplier = b.comment("Multiplier on every Dark Cosmos spawn chance. 0 stops all spawning.")
+                    .defineInRange("spawnRateMultiplier", 1.0, 0.0, 10.0);
+            watcherSightDrain = b.comment("Sanity per second lost while looking at a Hollow Watcher.")
+                    .defineInRange("watcherSightDrain", 0.25, 0.0, 10.0);
+            watcherTouchCost = b.comment("Sanity lost when a Hollow Watcher reaches you.")
+                    .defineInRange("watcherTouchCost", 12.0, 0.0, 100.0);
+            b.pop();
+
+            b.comment("Unmoored (Sanity below 15).").push("unmoored");
+            unmooredEffects = b.comment("Hallucinated attacks that deal real damage and short random teleports.")
+                    .define("unmooredEffects", true);
             b.pop();
         }
     }
@@ -80,12 +107,18 @@ public final class DCConfig {
         public final ForgeConfigSpec.BooleanValue torchFlicker;
         public final ForgeConfigSpec.DoubleValue effectFrequency;
         public final ForgeConfigSpec.BooleanValue showHud;
+        public final ForgeConfigSpec.BooleanValue phantoms;
+        public final ForgeConfigSpec.BooleanValue mislabelledItems;
+        public final ForgeConfigSpec.BooleanValue edgeDistortion;
 
         Client(ForgeConfigSpec.Builder b) {
             b.comment("Uneasy effects. All are client-side only.").push("effects");
             whispers = b.define("whispers", true);
             falseFootsteps = b.define("falseFootsteps", true);
             torchFlicker = b.define("torchFlicker", true);
+            phantoms = b.comment("Fraying: shapes only you can see.").define("phantoms", true);
+            mislabelledItems = b.comment("Fraying: item names briefly read wrong.").define("mislabelledItems", true);
+            edgeDistortion = b.comment("Fraying: darkness creeping in at the screen edges.").define("edgeDistortion", true);
             effectFrequency = b.comment("Multiplier on how often effects fire. 0 turns them all off.")
                     .defineInRange("effectFrequency", 1.0, 0.0, 5.0);
             b.pop();

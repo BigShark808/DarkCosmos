@@ -2,7 +2,9 @@ package com.darkcosmos;
 
 import com.darkcosmos.config.DCConfig;
 import com.darkcosmos.network.DCNetwork;
+import com.darkcosmos.registry.ModBlockEntities;
 import com.darkcosmos.registry.ModBlocks;
+import com.darkcosmos.registry.ModEntities;
 import com.darkcosmos.registry.ModCreativeTab;
 import com.darkcosmos.registry.ModFeatures;
 import com.darkcosmos.registry.ModItems;
@@ -26,6 +28,8 @@ public class DarkCosmos {
 
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modBus);
+        ModEntities.ENTITIES.register(modBus);
         ModCreativeTab.TABS.register(modBus);
         ModFeatures.FEATURES.register(modBus);
 

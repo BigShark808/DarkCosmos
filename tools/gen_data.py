@@ -43,12 +43,30 @@ w(f"{D}/{M}/loot_tables/blocks/glyph_stone.json", {
             {"type": "minecraft:item", "name": "minecraft:mossy_cobblestone"}]}],
         "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
-for tag, vals in {"mineable/pickaxe": ["glyph_stone", "drowned_bricks", "bruised_stone", "bone_plaster"],
+w(f"{A}/blockstates/ritual_altar.json", {"variants": {"": {"model": f"{M}:block/ritual_altar"}}})
+w(f"{A}/models/block/ritual_altar.json", {
+    "parent": "minecraft:block/block",
+    "textures": {"particle": f"{M}:block/ritual_altar_side", "top": f"{M}:block/ritual_altar_top",
+                 "side": f"{M}:block/ritual_altar_side", "bottom": f"{M}:block/drowned_bricks"},
+    "elements": [{"from": [1, 0, 1], "to": [15, 12, 15], "faces": {
+        "down": {"texture": "#bottom", "cullface": "down"}, "up": {"texture": "#top"},
+        "north": {"texture": "#side", "uv": [1, 4, 15, 16]}, "south": {"texture": "#side", "uv": [1, 4, 15, 16]},
+        "west": {"texture": "#side", "uv": [1, 4, 15, 16]}, "east": {"texture": "#side", "uv": [1, 4, 15, 16]}}}]})
+w(f"{A}/models/item/ritual_altar.json", {"parent": f"{M}:block/ritual_altar"})
+w(f"{D}/{M}/loot_tables/blocks/ritual_altar.json", {
+    "type": "minecraft:block",
+    "pools": [{"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"{M}:ritual_altar"}],
+               "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+
+for tag, vals in {"mineable/pickaxe": ["ritual_altar", "glyph_stone", "drowned_bricks", "bruised_stone", "bone_plaster"],
                   "needs_stone_tool": ["glyph_stone"]}.items():
     w(f"{D}/minecraft/tags/blocks/{tag}.json", {"replace": False, "values": [f"{M}:{v}" for v in vals]})
 
 # ---- Items ------------------------------------------------------------------
-for i in ["rubbing_kit", "glyph_rubbing", "weathered_codex", "ward_charm", "draught_of_forgetting"]:
+for egg in ["hollow_watcher", "tidebound", "tidebound_caller", "glyphmite"]:
+    w(f"{A}/models/item/{egg}_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})
+
+for i in ["rubbing_kit", "glyph_rubbing", "weathered_codex", "ward_charm", "draught_of_forgetting", "forbidden_page", "eye_of_far_seeing"]:
     w(f"{A}/models/item/{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/{i}"}})
 
 w(f"{D}/{M}/tags/items/calming_foods.json", {"replace": False, "values": [
@@ -67,9 +85,10 @@ w(f"{R}/ward_charm.json", {"type": "minecraft:crafting_shaped", "category": "equ
     "pattern": [" S ", "SAS", " I "],
     "key": {"S": {"item": "minecraft:string"}, "A": {"item": "minecraft:amethyst_shard"}, "I": {"item": "minecraft:iron_ingot"}},
     "result": {"item": f"{M}:ward_charm"}})
-w(f"{R}/draught_of_forgetting.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
-    "ingredients": [{"item": "minecraft:honey_bottle"}, {"item": "minecraft:lily_of_the_valley"}, {"item": "minecraft:sugar"}],
-    "result": {"item": f"{M}:draught_of_forgetting"}})
+w(f"{R}/ritual_altar.json", {"type": "minecraft:crafting_shaped", "category": "misc",
+    "pattern": [" C ", "BGB", "BBB"],
+    "key": {"C": {"tag": "minecraft:candles"}, "G": {"item": f"{M}:glyph_rubbing"}, "B": {"item": f"{M}:drowned_bricks"}},
+    "result": {"item": f"{M}:ritual_altar"}})
 w(f"{R}/drowned_bricks.json", {"type": "minecraft:crafting_shaped", "category": "building",
     "pattern": ["SK", "KS"], "key": {"S": {"item": "minecraft:stone_bricks"}, "K": {"item": "minecraft:kelp"}},
     "result": {"item": f"{M}:drowned_bricks", "count": 4}})
@@ -114,4 +133,78 @@ w(f"{D}/{M}/forge/biome_modifier/add_glyph_stone.json", {
     "biomes": "#minecraft:is_overworld",
     "features": f"{M}:glyph_stone",
     "step": "surface_structures"})
+# ---- Drowned Chapel ---------------------------------------------------------
+w(f"{D}/{M}/worldgen/structure/drowned_chapel.json", {
+    "type": "minecraft:jigsaw",
+    "biomes": f"#{M}:has_structure/drowned_chapel",
+    "step": "surface_structures",
+    "spawn_overrides": {},
+    "terrain_adaptation": "none",
+    "start_pool": f"{M}:drowned_chapel/start",
+    "size": 1,
+    "start_height": {"absolute": 0},
+    "project_start_to_heightmap": "OCEAN_FLOOR_WG",
+    "max_distance_from_center": 80,
+    "use_expansion_hack": False})
+w(f"{D}/{M}/worldgen/template_pool/drowned_chapel/start.json", {
+    "fallback": "minecraft:empty",
+    "elements": [{"weight": 1, "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": f"{M}:drowned_chapel",
+        "projection": "rigid",
+        "processors": f"{M}:drowned_chapel_decay"}}]})
+w(f"{D}/{M}/worldgen/processor_list/drowned_chapel_decay.json", {"processors": [
+    {"processor_type": "minecraft:rule", "rules": [
+        {"input_predicate": {"predicate_type": "minecraft:random_block_match", "block": f"{M}:drowned_bricks", "probability": 0.15},
+         "location_predicate": {"predicate_type": "minecraft:always_true"},
+         "output_state": {"Name": "minecraft:mossy_stone_bricks"}}]},
+    {"processor_type": "minecraft:block_rot", "integrity": 0.88, "rottable_blocks": f"#{M}:chapel_rottable"}]})
+w(f"{D}/{M}/worldgen/structure_set/drowned_chapel.json", {
+    "structures": [{"structure": f"{M}:drowned_chapel", "weight": 1}],
+    "placement": {"type": "minecraft:random_spread", "spacing": 34, "separation": 12, "salt": 918273645}})
+w(f"{D}/{M}/tags/worldgen/biome/has_structure/drowned_chapel.json", {"replace": False, "values": [
+    "minecraft:ocean", "minecraft:deep_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_lukewarm_ocean",
+    "minecraft:cold_ocean", "minecraft:deep_cold_ocean", "minecraft:warm_ocean"]})
+w(f"{D}/{M}/tags/worldgen/structure/eye_reveals.json", {"replace": False, "values": [f"{M}:drowned_chapel"]})
+w(f"{D}/{M}/tags/blocks/chapel_rottable.json", {"replace": False, "values": [
+    f"{M}:drowned_bricks", "minecraft:mossy_stone_bricks", "minecraft:cracked_stone_bricks"]})
+w(f"{D}/{M}/loot_tables/chests/drowned_chapel.json", {
+    "type": "minecraft:chest",
+    "pools": [
+        {"rolls": {"type": "minecraft:uniform", "min": 1, "max": 2}, "bonus_rolls": 0,
+         "entries": [{"type": "minecraft:item", "name": f"{M}:forbidden_page"}]},
+        {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 6}, "bonus_rolls": 0, "entries": [
+            {"type": "minecraft:item", "name": "minecraft:prismarine_shard", "weight": 10,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 4}}]},
+            {"type": "minecraft:item", "name": "minecraft:gold_nugget", "weight": 10,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 2, "max": 7}}]},
+            {"type": "minecraft:item", "name": "minecraft:bone", "weight": 8,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]},
+            {"type": "minecraft:item", "name": "minecraft:black_candle", "weight": 6,
+             "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 4}}]},
+            {"type": "minecraft:item", "name": "minecraft:spider_eye", "weight": 5},
+            {"type": "minecraft:item", "name": f"{M}:glyph_rubbing", "weight": 4},
+            {"type": "minecraft:item", "name": "minecraft:nautilus_shell", "weight": 2},
+            {"type": "minecraft:item", "name": f"{M}:ward_charm", "weight": 1}]}]})
+
+# ---- Creatures -----------------------------------------------------------------
+w(f"{D}/{M}/tags/blocks/snuffable.json", {"replace": False, "values": [
+    "minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch", "minecraft:soul_wall_torch",
+    "minecraft:lantern", "minecraft:soul_lantern", "#minecraft:candles", "minecraft:campfire", "minecraft:soul_campfire"]})
+ent_loot = {
+    "hollow_watcher": [("minecraft:ender_pearl", 0, 1), (f"{M}:forbidden_page", 0, 1)],
+    "tidebound": [("minecraft:rotten_flesh", 0, 2), ("minecraft:prismarine_shard", 0, 1)],
+    "tidebound_caller": [("minecraft:rotten_flesh", 0, 2), ("minecraft:arrow", 0, 2)],
+    "glyphmite": [("minecraft:glowstone_dust", 0, 1)],
+}
+for e, drops in ent_loot.items():
+    w(f"{D}/{M}/loot_tables/entities/{e}.json", {"type": "minecraft:entity", "pools": [
+        {"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": item, "functions": [
+            {"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}},
+            {"function": "minecraft:looting_enchant", "count": {"type": "minecraft:uniform", "min": 0, "max": 1}}]}]}
+        for item, lo, hi in drops]})
+
+# ---- Damage -------------------------------------------------------------------
+w(f"{D}/{M}/damage_type/hallucination.json", {"message_id": "darkcosmos.hallucination", "exhaustion": 0.0, "scaling": "never"})
+w(f"{D}/minecraft/tags/damage_type/bypasses_armor.json", {"replace": False, "values": [f"{M}:hallucination"]})
 print("ok")

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "BGB",
+    "BBB"
+  ],
+  "key": {
+    "C": {
+      "tag": "minecraft:candles"
+    },
+    "G": {
+      "item": "darkcosmos:glyph_rubbing"
+    },
+    "B": {
+      "item": "darkcosmos:drowned_bricks"
+    }
+  },
+  "result": {
+    "item": "darkcosmos:ritual_altar"
+  }
+}

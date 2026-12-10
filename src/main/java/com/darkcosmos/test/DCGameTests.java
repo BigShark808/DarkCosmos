@@ -4,6 +4,13 @@ import com.darkcosmos.DarkCosmos;
 import com.darkcosmos.mind.MindCapability;
 import com.darkcosmos.mind.PlayerMind;
 import com.darkcosmos.mind.SanityStage;
+import com.darkcosmos.block.Rites;
+import com.darkcosmos.entity.DCMonster;
+import com.darkcosmos.entity.Tidebound;
+import com.darkcosmos.registry.ModEntities;
+import com.darkcosmos.registry.ModItems;
+import net.minecraft.world.item.Items;
+import java.util.List;
 import net.minecraft.world.Difficulty;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -88,6 +95,31 @@ public final class DCGameTests {
         respawned.copyOnDeath(mind);
         check(h, respawned.getSanity() == PlayerMind.MAX_SANITY, "Sanity must reset on death");
         check(h, respawned.getInsight() == 2 && respawned.isAwakened(), "Insight and Awakened must survive death");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void creaturesNeverHurtDormantPlayers(GameTestHelper h) {
+        h.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        Player dormant = h.makeMockPlayer();
+        Player awake = h.makeMockPlayer();
+        MindCapability.get(awake).ifPresent(m -> m.setAwakened(true));
+        Tidebound tide = new Tidebound(ModEntities.TIDEBOUND.get(), h.getLevel());
+        float before = dormant.getHealth();
+        dormant.hurt(h.getLevel().damageSources().mobAttack(tide), 4f);
+        check(h, dormant.getHealth() == before, "A Dark Cosmos creature hurt a Dormant player");
+        float awakeBefore = awake.getHealth();
+        awake.hurt(h.getLevel().damageSources().mobAttack(tide), 4f);
+        check(h, awake.getHealth() < awakeBefore, "Creatures should still hurt Awakened players");
+        check(h, !DCMonster.canHunt(dormant) && DCMonster.canHunt(awake), "canHunt must follow the Awakened state");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void ritesMatchOnlyInOrder(GameTestHelper h) {
+        Rites.Rite forgetting = Rites.ALL.get(0);
+        check(h, forgetting.matches(List.of(Items.HONEY_BOTTLE, Items.LILY_OF_THE_VALLEY, ModItems.GLYPH_RUBBING.get())), "Rite of Forgetting should match");
+        check(h, !forgetting.matches(List.of(Items.LILY_OF_THE_VALLEY, Items.HONEY_BOTTLE, ModItems.GLYPH_RUBBING.get())), "Order must matter");
         h.succeed();
     }
 

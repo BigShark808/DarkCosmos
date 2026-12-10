@@ -34,7 +34,7 @@ public final class Awakening {
         mind.setAwakened(true);
         mind.setSanity(PlayerMind.MAX_SANITY);
         award(player, AWAKENED_ADV);
-        player.awardRecipesByKey(new ResourceLocation[]{DarkCosmos.id("ward_charm"), DarkCosmos.id("draught_of_forgetting")});
+        player.awardRecipesByKey(new ResourceLocation[]{DarkCosmos.id("ward_charm"), DarkCosmos.id("ritual_altar")});
         player.level().playSound(null, player.blockPosition(), SoundEvents.AMBIENT_CAVE.value(), SoundSource.PLAYERS, 0.6f, 0.5f);
         player.displayClientMessage(Component.translatable("message.darkcosmos.awakened").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), false);
         sync(player);

@@ -5,6 +5,12 @@ import com.darkcosmos.config.DCConfig;
 import com.darkcosmos.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
@@ -26,6 +32,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 public final class MindEvents {
+    public static final ResourceKey<DamageType> HALLUCINATION = ResourceKey.create(Registries.DAMAGE_TYPE, DarkCosmos.id("hallucination"));
     public static final TagKey<Item> CALMING_FOODS = TagKey.create(Registries.ITEM, DarkCosmos.id("calming_foods"));
 
     @Mod.EventBusSubscriber(modid = DarkCosmos.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -131,6 +138,22 @@ public final class MindEvents {
 
         float delta = recovery - drain;
         if (delta != 0f) mind.addSanity(delta);
+
+        if (mind.getStage() == SanityStage.UNMOORED && cfg.unmooredEffects.get()) {
+            var r = player.getRandom();
+            if (r.nextInt(90) == 0) {
+                // A hallucinated attack. Nothing is there, but the wound is real.
+                player.hurt(new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(HALLUCINATION)), 2.0f);
+            } else if (r.nextInt(150) == 0) {
+                // The world slips: a short, random teleport.
+                double x = player.getX() + (r.nextDouble() - 0.5) * 10;
+                double z = player.getZ() + (r.nextDouble() - 0.5) * 10;
+                double y = Mth.clamp(player.getY() + r.nextInt(5) - 2, level.getMinBuildHeight(), level.getMaxBuildHeight() - 1);
+                if (player.randomTeleport(x, y, z, false)) {
+                    level.playSound(null, player.blockPosition(), SoundEvents.CHORUS_FRUIT_TELEPORT, SoundSource.PLAYERS, 0.4f, 0.5f);
+                }
+            }
+        }
     }
 
     private static ItemStack findWardCharm(Player player) {

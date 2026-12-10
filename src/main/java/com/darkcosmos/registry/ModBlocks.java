@@ -2,6 +2,7 @@ package com.darkcosmos.registry;
 
 import com.darkcosmos.DarkCosmos;
 import com.darkcosmos.block.GlyphStoneBlock;
+import com.darkcosmos.block.RitualAltarBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -19,6 +20,14 @@ public final class ModBlocks {
                     .requiresCorrectToolForDrops()
                     .strength(3.0F, 9.0F)
                     .sound(SoundType.DEEPSLATE)));
+
+    public static final RegistryObject<Block> RITUAL_ALTAR = BLOCKS.register("ritual_altar",
+            () -> new RitualAltarBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .requiresCorrectToolForDrops()
+                    .strength(3.5F, 9.0F)
+                    .sound(SoundType.DEEPSLATE_BRICKS)
+                    .noOcclusion()));
 
     /** Palette test blocks (Phase 0): plain building blocks in the Dark Cosmos palette. */
     public static final RegistryObject<Block> DROWNED_BRICKS = BLOCKS.register("drowned_bricks",

@@ -30,6 +30,7 @@ public class CodexScreen extends Screen {
             new Page("ward", 0),
             new Page("forgetting", 0),
             new Page("whisper", 1),
+            new Page("rites", 1),
             new Page("sight", 2),
             new Page("descent", 3),
             new Page("expanse", 4),

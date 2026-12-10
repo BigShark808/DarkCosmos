@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "darkcosmos:ritual_altar",
     "darkcosmos:glyph_stone",
     "darkcosmos:drowned_bricks",
     "darkcosmos:bruised_stone",

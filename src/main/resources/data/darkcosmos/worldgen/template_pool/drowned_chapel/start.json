@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "darkcosmos:drowned_chapel",
+        "projection": "rigid",
+        "processors": "darkcosmos:drowned_chapel_decay"
+      }
+    }
+  ]
+}
